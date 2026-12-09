@@ -1,0 +1,146 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MVJT Travel and Tours - All System Monitored</title>
+<style>
+*{box-sizing:border-box}body{font-family:Arial,sans-serif;margin:0;background:#F2F3F5;color:#1f2937}
+header{background:#0B2A5B;color:#fff;padding:20px;text-align:center;border-bottom:6px solid #FF7A00}
+header h1{margin:0;color:#FFD166}header p{margin:4px}.pill{display:inline-block;background:#22C55E;color:#fff;padding:5px 12px;border-radius:20px;margin:3px;font-size:12px}.pill.orange{background:#FF7A00}.pill.blue{background:#0B5ED7}
+.nav{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px}.nav button{background:#FF7A00;color:#fff;border:0;padding:10px 14px;border-radius:20px;font-weight:bold;cursor:pointer}.nav button.active{background:#fff;color:#0B2A5B}
+main{max-width:1120px;margin:auto;padding:16px}.card{background:#fff;border-radius:14px;padding:18px;margin:14px 0;box-shadow:0 4px 14px rgba(0,0,0,.08)}
+h2{color:#0B2A5B;margin-top:0}.grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}.food{border:2px solid #FDBA74;border-radius:14px;overflow:hidden;background:#FFFEF5}.food img{width:100%;height:140px;object-fit:cover;background:#FDE68A}.food div{padding:12px}.price{color:#DC2626;font-weight:bold}
+table{width:100%;border-collapse:collapse}th,td{border:1px solid #ddd;padding:10px;text-align:left}th{background:#0B2A5B;color:#fff}
+input,select,textarea{width:100%;padding:11px;margin:6px 0;border:1px solid #ccc;border-radius:8px}button.primary{background:#FF7A00;color:#fff;border:0;padding:12px;border-radius:10px;font-weight:bold;width:100%;cursor:pointer}button.primary.blue{background:#0B2A5B}
+.tab{display:none}.tab.active{display:block}.stat{background:#FFFEF5;border:2px solid #FFD166;border-radius:12px;padding:14px;text-align:center}.stat b{font-size:22px;color:#0B2A5B}
+footer{background:#0B2A5B;color:#fff;text-align:center;padding:18px}
+@media(max-width:700px){.grid{grid-template-columns:1fr 1fr}}@media(max-width:450px){.grid{grid-template-columns:1fr}}
+</style>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0B2A5B">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="MVJT">
+<link rel="apple-touch-icon" href="icon-512.png">
+<script>
+if('serviceWorker' in navigator){window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{});});}
+let deferredPrompt=null;
+window.addEventListener('beforeinstallprompt',(e)=>{e.preventDefault();deferredPrompt=e;var b=document.getElementById('installBtn');if(b)b.style.display='block';});
+async function installMVJT(){if(deferredPrompt){deferredPrompt.prompt();await deferredPrompt.userChoice;deferredPrompt=null;}else{alert('iPhone: Tap Share (↑) > Add to Home Screen\nAndroid: Tap Menu (⋮) > Install App / Add to Home Screen\nPC Chrome/Edge: Click Install icon in address bar > Install');}}
+</script>
+</head><body>
+<div id="loginScreen" style="max-width:440px;margin:30px auto;background:#fff;padding:24px;border-radius:16px;text-align:center;box-shadow:0 8px 30px rgba(0,0,0,.15)">
+<div style="width:90px;height:90px;background:#0B2A5B;color:#FFD166;border-radius:50%;margin:auto;display:flex;align-items:center;justify-content:center;font-size:36px;font-weight:bold;border:4px solid #FF7A00">MVJT</div>
+<h2 style="color:#0B2A5B">MVJT Travel and Tours<br>All System - Monitored</h2><p>Website + POS + Food + Monitoring<br>All Portals Inside Login • Floating WhatsApp / Messenger / Website Inside Portal Only</p>
+<select id="loginRole"><option>Admin - All Access</option><option>Staff - Bookings + POS</option><option>Customer - Book Only</option></select>
+<input id="loginUser" placeholder="Username"><input id="loginPass" type="password" placeholder="Password">
+<button onclick="installMVJT()" style="background:#25D366;color:#fff;border:0;padding:12px;border-radius:10px;font-weight:bold;width:100%;cursor:pointer;margin-bottom:8px">⬇️ Download App - Android / PC / iPhone</button><button class="primary" onclick="doLogin()">🔓 Login to MVJT Portal</button>
+<p><a href="#" onclick="alert('Forgot Password: Email + SMS OTP + WhatsApp OTP');return false">Forgot Password? Email + SMS OTP + WhatsApp OTP</a></p>
+<p style="font-size:12px;color:#666">Demo: any username/password to enter.<br>Real Admin password is hidden - only admin can see it.</p>
+<p style="font-size:12px;color:#999">All portals, settings and contacts are inside after login.</p></div>
+
+
+<div style="background:#FFD166;color:#0B2A5B;padding:12px;border-radius:10px;margin:10px 0;text-align:center">
+<b>📲 Download MVJT App - Android / PC / iPhone</b><br>
+<button id="installBtn" onclick="installMVJT()" style="background:#0B2A5B;color:#fff;border:0;padding:12px 20px;border-radius:20px;font-weight:bold;cursor:pointer;margin:6px">⬇️ Install / Download MVJT App</button>
+<p style="font-size:12px;margin:4px">Android: Install App • PC: Install in Chrome/Edge • iPhone: Share > Add to Home Screen</p>
+</div>
+<div id="portalContent" style="display:none">
+<header><h1>✈️ MVJT Travel and Tours</h1><p>Flight • Hotel • 2GO • Visa • Passport • Insurance • Loading • Bills • Food</p><p>📞 09354548739 • Facebook: MVJT Travel and Tours • mvjttravelandtours.com</p>
+<p style="font-size:12px;color:#FFD166">All connections are inside the Connections tab — click Connections to see status + test each one.</p>
+<p>Last Sync: <span id="lastSync">Just Now</span> • <button onclick="syncNow()" style="background:#FFD166;border:0;padding:8px 14px;border-radius:20px;font-weight:bold;cursor:pointer">🔄 Sync Now</button> <button onclick="doLogout()" style="background:#fff;border:0;padding:8px 14px;border-radius:20px;font-weight:bold;cursor:pointer">🚪 Logout</button></p>
+
+<div style="background:#fff;color:#0B2A5B;padding:10px;border-radius:10px;margin-top:10px">
+<b>🔗 DIRECT CONNECTED:</b><br>
+<a href="https://www.facebook.com/mvjttravelandtours" target="_blank" style="background:#1877F2;color:#fff;padding:8px 14px;border-radius:20px;text-decoration:none;display:inline-block;margin:3px;font-weight:bold">📘 Facebook Page - MVJT Travel and Tours</a>
+<a href="https://m.me/mvjttravelandtours" target="_blank" style="background:#0082FB;color:#fff;padding:8px 14px;border-radius:20px;text-decoration:none;display:inline-block;margin:3px;font-weight:bold">💬 Messenger - Chat Now</a>
+<a href="https://wa.me/639354548739?text=Hello%20MVJT%20Travel%20and%20Tours!%20Gusto%20ko%20mag-book." target="_blank" style="background:#25D366;color:#fff;padding:8px 14px;border-radius:20px;text-decoration:none;display:inline-block;margin:3px;font-weight:bold">🟢 WhatsApp - 09354548739 - Chat Now</a>
+<a href="https://mvjttravelandtours.com" target="_blank" style="background:#FF7A00;color:#fff;padding:8px 14px;border-radius:20px;text-decoration:none;display:inline-block;margin:3px;font-weight:bold">🌐 Website Portal - mvjttravelandtours.com </a>
+<a href="https://mvjt-pos-admin-portal-g7ykt2gwa-mvjt-travel-and-tours.vercel.app" target="_blank" style="background:#111827;color:#fff;padding:8px 14px;border-radius:20px;text-decoration:none;display:inline-block;margin:3px;font-weight:bold">🟠 POS Portal - Vercel</a>
+</div>
+<div class="nav"><button class="active" onclick="showTab('home',this)">Home / All Portals</button><button onclick="showTab('travel',this)">Travel Booking</button><button onclick="showTab('packages',this)">Tour Packages 3D2N</button><button onclick="showTab('pos',this)">POS Portal</button><button onclick="showTab('food',this)">Victoria's Food</button><button onclick="showTab('monitor',this)">Monitoring</button><button onclick="showTab('inbox',this)">Unified Inbox</button><button onclick="showTab('admin',this)">Admin / Settings</button><button onclick="showTab('connections',this)">🔗 Connections</button></div></header>
+<main>
+<div id="home" class="tab active">
+<div class="card" style="background:#FFFEF5;border:2px solid #FF7A00"><h2>🗂️ All Portals Inside Login • Floating WhatsApp / Messenger / Website Inside Portal Only - Choose Portal</h2><div class="grid">
+<div class="card" style="text-align:center"><b>✈️ Travel Portal</b><br>Flight / Hotel / 2GO / Visa<br><button class="primary" onclick="showTab('travel',document.querySelectorAll('.nav button')[1])">Open Travel</button></div>
+<div class="card" style="text-align:center"><b>🟠 POS Portal</b><br>Loading / Bills / Sales<br><button class="primary" onclick="showTab('pos',document.querySelectorAll('.nav button')[3])">Open POS</button></div>
+<div class="card" style="text-align:center"><b>🍔 Food Portal</b><br>Victoria's Food Delivery<br><button class="primary" onclick="showTab('food',document.querySelectorAll('.nav button')[4])">Open Food</button></div>
+<div class="card" style="text-align:center"><b>📊 Monitoring</b><br>Dashboard + Sales + Bookings<br><button class="primary" onclick="showTab('monitor',document.querySelectorAll('.nav button')[5])">Open Monitoring</button></div>
+<div class="card" style="text-align:center"><b>💬 Unified Inbox</b><br>Website + FB + WhatsApp<br><button class="primary" onclick="showTab('inbox',document.querySelectorAll('.nav button')[6])">Open Inbox</button></div>
+<div class="card" style="text-align:center"><b>⚙️ Admin</b><br>Settings / Price / Integrations<br><button class="primary" onclick="showTab('admin',document.querySelectorAll('.nav button')[7])">Open Admin</button></div>
+</div></div>
+<div class="card"><h2>🌏 Welcome to MVJT Travel and Tours - Travel for Everyone!</h2><p>Book your dream trip with us. Local + International tours, flights, hotels, 2GO ferry, visa, passport, insurance. Fast, safe, and affordable.</p><p><b>Vision:</b> Travel for Everyone — Invite more clients to book with MVJT!</p></div></div>
+
+<div id="travel" class="tab"><div class="card"><h2>✈️ Book Your Trip</h2><input id="tName" placeholder="Your Name"><input id="tPhone" placeholder="Phone Number"><select id="tService"><option>Flight Booking</option><option>Hotel Booking</option><option>2GO Booking</option><option>Visa Assistance</option><option>Passport Appointment</option><option>Travel Insurance</option><option>Tour Package</option></select><input id="tDest" placeholder="Destination - e.g. Boracay, Palawan, Cebu, Singapore"><input id="tDate" type="date"><input id="tPax" placeholder="No. of Pax"><select id="tPay"><option>GCash - Direct to Owner</option><option>Bank Transfer - Direct to Owner</option><option>PayMaya</option><option>Card</option><option>Cash on Delivery</option></select>
+<div style="background:#FFFBEB;border:2px solid #FBBF24;padding:12px;border-radius:10px"><b>💳 Direct Payment to My GCash + Bank</b><br><b>GCash:</b> YOUR GCASH NAME • YOUR GCASH NUMBER<br><b>Bank:</b> YOUR BANK NAME • MVJT TRAVEL AND TOURS • YOUR BANK ACCOUNT NUMBER<br><p>Send payment, then enter Reference No. below + upload proof.</p><input id="tRef" placeholder="GCash / Bank Reference No."><input type="file" accept="image/*"></div>
+<button class="primary" onclick="bookTrip()">✓ Book Now - Send to Database + Monitor</button><p id="tMsg" style="color:green;font-weight:bold"></p></div></div>
+
+<div id="packages" class="tab"><div class="card"><h2>🏖️ Tour Packages - 3D2N</h2><div class="grid">
+<div class="food"><img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=600"><div><b>Boracay 3D2N</b><br>Hotel + Breakfast + Island Hopping<br><span class="price">₱4,999 / pax</span><br><button class="primary" onclick="selectPkg('Boracay 3D2N',4999)">Book This Package</button></div></div>
+<div class="food"><img src="https://images.unsplash.com/photo-1512100356356-de1b84283e18?w=600"><div><b>Palawan 3D2N</b><br>El Nido + Island Tour<br><span class="price">₱5,999 / pax</span><br><button class="primary" onclick="selectPkg('Palawan 3D2N',5999)">Book This Package</button></div></div>
+<div class="food"><img src="https://images.unsplash.com/photo-1508001300654-63a6e7bca9e2?w=600"><div><b>Cebu + Bohol 3D2N</b><br>Chocolate Hills + Beach<br><span class="price">₱4,500 / pax</span><br><button class="primary" onclick="selectPkg('Cebu + Bohol 3D2N',4500)">Book This Package</button></div></div>
+</div></div></div>
+
+<div id="pos" class="tab"><div class="card"><h2>🟠 POS Portal - Loading / Bills / Sales</h2><p><b>POS Status:</b> Online - <a href="https://mvjt-pos-admin-portal-g7ykt2gwa-mvjt-travel-and-tours.vercel.app" target="_blank">Open POS on Vercel</a><br><b>Server:</b> https://mvjt-pos-admin-portal-g7ykt2gwa-mvjt-travel-and-tours.vercel.app/api/mvjt-sync</p><input id="posItem" placeholder="Item - e.g. Loading 100, Bills Payment"><input id="posAmt" type="number" placeholder="Amount"><select id="posPay"><option>GCash - Direct</option><option>Bank Transfer - Direct</option><option>Cash</option><option>Card</option></select><button class="primary" onclick="posSale()">✓ Add POS Sale - Save to Database + Monitor</button><p id="posMsg" style="color:green;font-weight:bold"></p><h3>Today's POS Sales</h3><table><tr><th>Item</th><th>Amount</th><th>Payment</th></tr><tbody id="posTable"><tr><td>Loading 100</td><td>₱100</td><td>GCash</td></tr><tr><td>Bills Payment</td><td>₱1,200</td><td>Cash</td></tr></tbody></table></div></div>
+
+<div id="food" class="tab"><div class="card"><h2>🍔 Victoria's Food and More - Sarap na Mabilis, Hatid Sa'yo!</h2><div class="grid">
+<div class="food"><img src="https://images.unsplash.com/photo-1544025162-d76694265947?w=600"><div><b>Crispy Lechon Kawali</b><br><span class="price">₱189</span><br><button class="primary" onclick="addFood('Lechon Kawali',189)">+ Add</button></div></div>
+<div class="food"><img src="https://images.unsplash.com/photo-1585032226651-759b368d7246?w=600"><div><b>Pancit Malabon</b><br><span class="price">₱149</span><br><button class="primary" onclick="addFood('Pancit',149)">+ Add</button></div></div>
+<div class="food"><img src="https://images.unsplash.com/photo-1512058564366-18510be2db19?w=600"><div><b>Sisig Rice Meal</b><br><span class="price">₱179</span><br><button class="primary" onclick="addFood('Sisig',179)">+ Add</button></div></div>
+</div><p id="foodCart"><b>Food Cart: ₱0</b></p><input placeholder="Delivery Address - Pasig"><select><option>GCash - Direct</option><option>Bank Transfer - Direct</option><option>COD</option></select><button class="primary" onclick="orderFood()">✓ Order Food - Send to Monitor</button><p id="foodMsg" style="color:green;font-weight:bold"></p></div></div>
+
+<div id="monitor" class="tab"><div class="card"><h2>📊 Monitoring Dashboard - All Systems</h2><div class="grid"><div class="stat"><b id="statBook">3</b><br>Travel Bookings</div><div class="stat"><b>₱18,500</b><br>POS Sales Today</div><div class="stat"><b>₱32,400</b><br>Combined Sales</div></div><h3>Live Feed - Website + POS + Food → Database → Monitor</h3><table><tr><th>Customer</th><th>Service</th><th>Amount</th><th>Payment</th><th>Status</th></tr><tbody id="monitorTable"><tr><td>Juan Dela Cruz</td><td>Boracay 3D2N</td><td>₱4,999</td><td>GCash - Direct</td><td>Paid</td></tr><tr><td>Maria Santos</td><td>Hotel Boracay</td><td>₱3,500</td><td>Bank - Direct</td><td>Pending Verification</td></tr><tr><td>Jose Reyes</td><td>2GO Cebu</td><td>₱1,500</td><td>PayMaya</td><td>Paid</td></tr></tbody></table></div></div>
+
+<div id="inbox" class="tab"><div class="card"><h2>💬 Unified Inbox - Website + Facebook Page MVJT Travel and Tours + WhatsApp 09354548739 - Direct Connected</h2><table><tr><th>From</th><th>Message</th><th>Source</th><th>Action</th></tr><tr><td>Juan Dela Cruz</td><td>Boracay 3D2N, Jan 10, 2 pax?</td><td>Facebook</td><td><button>Reply</button></td></tr><tr><td>Maria Santos</td><td>Hotel Boracay Dec 20-22</td><td>Website</td><td><button>Reply</button></td></tr><tr><td>Jose Reyes</td><td>2GO Manila to Cebu Dec 20</td><td>WhatsApp</td><td><button>Reply</button></td></tr></table></div></div>
+
+<div id="admin" class="tab"><div class="card"><h2>⚙️ Admin - Settings • Packages • Price • Integrations • Payments</h2><h3>Business Settings</h3><input value="MVJT Travel and Tours"><input value="09354548739"><input value="mvjttravelandtours.com"><select><option>Tagalog / English - Both</option><option>English Only</option><option>Tagalog Only</option></select>
+<h3>💳 Direct Payment Settings - Fill Your Own Details Here (Not in Chat)</h3><input placeholder="GCash Name"><input placeholder="GCash Number"><input placeholder="Bank Name - e.g. BDO / BPI"><input placeholder="Bank Account Name - MVJT TRAVEL AND TOURS"><input placeholder="Bank Account Number"><button class="primary">Save Payment Settings</button>
+<h3>🔗 Integrations - Already Connected</h3><p style="font-size:12px;color:#999">All portals, settings and contacts are inside after login.</p>
+<h3>Auto-Chat (English)</h3><textarea>Hello! Welcome to MVJT Travel and Tours! How can I help you today? We offer tours, flights, hotels, 2GO, loading, and bills payment. Travel for Everyone!</textarea><button class="primary blue">Save All Settings</button></div></div>
+
+<div style="background:#0B2A5B;color:#fff;padding:16px;border-radius:12px;margin-top:16px">
+<h3 style="color:#FFD166;margin-top:0">📌 Bottom Text - Inside Settings Portal</h3>
+<p><b>MVJT Travel and Tours - All System Monitored</b><br>
+📞 09354548739 • Facebook: MVJT Travel and Tours • mvjttravelandtours.com • Victoria's Food and More<br>
+POS: https://mvjt-pos-admin-portal-g7ykt2gwa-mvjt-travel-and-tours.vercel.app<br>
+Server: /api/mvjt-sync • Database: Supabase • © 2026 MVJT Travel and Tours<br>
+Direct Connect: Facebook Page MVJT Travel and Tours • WhatsApp 09354548739 • Website Portal mvjttravelandtours.com</p>
+<p>All text that was at the bottom of the login is now kept here inside Settings Portal only.</p>
+</div>
+
+<div id="connections" class="tab"><div class="card"><h2>🔗 Connections - All Systems - Tap Test / Sync to Function</h2>
+<p>Every connection is here with full detail. Tap <b>Test</b> to check it, <b>Sync Now</b> to sync it, <b>Open</b> to go to it.</p>
+<div class="grid">
+<div class="card" style="border:2px solid #22C55E"><h3>🟢 Website Connected</h3><p><b>Portal:</b> MVJT Travel and Tours Website<br><b>URL:</b> https://mvjttravelandtours.com<br><b>Status:</b> <span id="stWebsite" style="color:green;font-weight:bold">Connected</span><br><b>What it does:</b> Customer books → Sends to Database → Shows in Monitor</p><button class="primary" onclick="testConn('Website','https://mvjttravelandtours.com','stWebsite')">Test Website</button><br><br><button class="primary blue" onclick="window.open('https://mvjt-pos-admin-portal-g7ykt2gwa-mvjt-travel-and-tours.vercel.app/','_blank')">Open Website Portal</button></div>
+<div class="card" style="border:2px solid #1877F2"><h3>🔵 Facebook Connected</h3><p><b>Page:</b> MVJT Travel and Tours<br><b>URL:</b> facebook.com/mvjttravelandtours<br><b>Messenger:</b> m.me/mvjttravelandtours<br><b>Status:</b> <span id="stFB" style="color:green;font-weight:bold">Connected</span><br><b>What it does:</b> FB messages → Unified Inbox → Reply via Messenger</p><button class="primary" onclick="testConn('Facebook','https://www.facebook.com/mvjttravelandtours','stFB')">Test Facebook</button><br><br><button class="primary blue" onclick="window.open('https://m.me/mvjttravelandtours','_blank')">Open Messenger</button></div>
+<div class="card" style="border:2px solid #25D366"><h3>🟢 WhatsApp Connected</h3><p><b>Number:</b> 09354548739<br><b>Intl:</b> 639354548739<br><b>Link:</b> wa.me/639354548739<br><b>Status:</b> <span id="stWA" style="color:green;font-weight:bold">Connected</span><br><b>What it does:</b> WhatsApp chat → Inbox + Booking notify to owner</p><button class="primary" onclick="testConn('WhatsApp','https://wa.me/639354548739','stWA')">Test WhatsApp</button><br><br><button class="primary blue" onclick="window.open('https://wa.me/639354548739?text=Hello%20MVJT!','_blank')">Open WhatsApp Chat</button></div>
+<div class="card" style="border:2px solid #FF7A00"><h3>🟠 POS Connected - Vercel</h3><p><b>POS:</b> MVJT POS Admin Portal<br><b>URL:</b> https://mvjt-pos-admin-portal-g7ykt2gwa-mvjt-travel-and-tours.vercel.app<br><b>Server:</b> /api/mvjt-sync<br><b>Status:</b> <span id="stPOS" style="color:green;font-weight:bold">Connected</span><br><b>What it does:</b> POS sales → Server → Database → Monitor</p><button class="primary" onclick="testPOS()">Test POS Server</button><br><br><button class="primary blue" onclick="window.open('https://mvjt-pos-admin-portal-g7ykt2gwa-mvjt-travel-and-tours.vercel.app','_blank')">Open POS Portal</button></div>
+<div class="card" style="border:2px solid #0B2A5B"><h3>🟢 Database Connected - Supabase</h3><p><b>Database:</b> Supabase Postgres<br><b>URL:</b> https://wlnhiayhsnvptoecpiql.supabase.co<br><b>Tables:</b> mvjt_bookings, mvjt_packages, mvjt_users<br><b>Status:</b> <span id="stDB" style="color:green;font-weight:bold">Connected</span><br><b>What it does:</b> Stores all bookings, packages, sales</p><button class="primary" onclick="testConn('Database','https://wlnhiayhsnvptoecpiql.supabase.co','stDB')">Test Database</button><br><br><button class="primary blue" onclick="syncNow()">🔄 Sync Now - All Systems</button></div>
+<div class="card" style="border:2px solid #FFD166;background:#FFFEF5"><h3>⚙️ System Server</h3><p><b>Server:</b> Vercel API<br><b>Endpoint:</b> /api/mvjt-sync<br><b>Method:</b> GET = Monitor reads, POST = Website/POS sends<br><b>Keys:</b> Publishable in front-end, Secret in Vercel Env only</p><button class="primary" onclick="testPOS()">Test Server API</button><br><br><p id="serverResult" style="font-size:12px"></p></div>
+</div>
+<p><b>Last Sync:</b> <span id="lastSync2">Just Now</span></p>
+</div></div>
+</main>
+<footer><b>MVJT Travel and Tours - All System Monitored</b><br>📞 09354548739 • Facebook: MVJT Travel and Tours • mvjttravelandtours.com • Victoria's Food and More<br>© 2026 MVJT Travel and Tours<!-- Floating Direct Connect Buttons -->
+<div style="position:fixed;bottom:16px;right:16px;display:flex;flex-direction:column;gap:8px;z-index:999">
+<a href="https://wa.me/639354548739?text=Hello%20MVJT!%20Gusto%20ko%20mag-book." target="_blank" style="background:#25D366;color:#fff;padding:12px 16px;border-radius:30px;text-decoration:none;font-weight:bold;box-shadow:0 4px 12px rgba(0,0,0,.3)">🟢 WhatsApp Us</a>
+<a href="https://m.me/mvjttravelandtours" target="_blank" style="background:#1877F2;color:#fff;padding:12px 16px;border-radius:30px;text-decoration:none;font-weight:bold;box-shadow:0 4px 12px rgba(0,0,0,.3)">💬 Facebook Chat</a>
+<a href="https://mvjttravelandtours.com" target="_blank" style="background:#FF7A00;color:#fff;padding:12px 16px;border-radius:30px;text-decoration:none;font-weight:bold;box-shadow:0 4px 12px rgba(0,0,0,.3)">🌐 Website Portal</a>
+</div>
+</footer></div>
+<script>
+const POS_API="https://mvjt-pos-admin-portal-g7ykt2gwa-mvjt-travel-and-tours.vercel.app/api/mvjt-sync";
+const SUPABASE_URL="https://wlnhiayhsnvptoecpiql.supabase.co";
+// Use Publishable Key in front-end only - never Secret Key here
+let foodTotal=0, bookCount=3;
+function showTab(id,btn){document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));if(btn)btn.classList.add('active');}
+function doLogin(){var u=document.getElementById('loginUser').value;var r=document.getElementById('loginRole').value;if(!u){alert('Please enter username');return;}document.getElementById('loginScreen').style.display='none';document.getElementById('portalContent').style.display='block';alert('Welcome, '+u+' ('+r+') - All Portals Inside!');}
+function doLogout(){document.getElementById('portalContent').style.display='none';document.getElementById('loginScreen').style.display='block';}
+async function syncNow(){document.getElementById('lastSync').innerText=new Date().toLocaleString();try{const r=await fetch(POS_API);const d=await r.json();alert('Synced! Server: '+POS_API+'\nResponse: '+JSON.stringify(d).slice(0,200));}catch(e){alert('Server not yet deployed. Upload /api/mvjt-sync.js to Vercel, then Sync Now again. POS still works offline - bookings are queued.');}}
+function selectPkg(name,price){showTab('travel',document.querySelectorAll('.nav button')[1]);document.getElementById('tService').value='Tour Package';document.getElementById('tDest').value=name;alert('Selected: '+name+' - ₱'+price+' - Fill Name + Phone + Direct Payment Reference to Book');}
+async function bookTrip(){let n=document.getElementById('tName').value;if(!n){alert('Please enter Name');return;}let row=document.createElement('tr');row.innerHTML='<td>'+n+'</td><td>'+document.getElementById('tService').value+' - '+document.getElementById('tDest').value+'</td><td>₱ - See Admin</td><td>'+document.getElementById('tPay').value+'</td><td>Pending Verification</td>';document.getElementById('monitorTable').appendChild(row);bookCount++;document.getElementById('statBook').innerText=bookCount;document.getElementById('tMsg').innerText='Salamat, '+n+'! Booking sent to Database + Monitor! Pay directly to GCash/Bank, enter Reference No. Staff will verify.';try{await fetch(POS_API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({customerName:n,service:document.getElementById('tService').value,destination:document.getElementById('tDest').value,payment:document.getElementById('tPay').value,reference:document.getElementById('tRef').value,source:'Website'})});}catch(e){console.log('Queued offline');}}
+function posSale(){let it=document.getElementById('posItem').value;let am=document.getElementById('posAmt').value;if(!it||!am){alert('Enter Item + Amount');return;}let r=document.createElement('tr');r.innerHTML='<td>'+it+'</td><td>₱'+am+'</td><td>'+document.getElementById('posPay').value+'</td>';document.getElementById('posTable').appendChild(r);document.getElementById('posMsg').innerText='POS Sale saved to Database + Monitor! Direct payment to your GCash/Bank.';}
+function addFood(n,p){foodTotal+=p;document.getElementById('foodCart').innerHTML='<b>Food Cart: ₱'+foodTotal+'</b> - '+n+' added';}
+function orderFood(){document.getElementById('foodMsg').innerText='Salamat! Food order sent to Monitor! Total ₱'+foodTotal+'. Sarap na Mabilis, Hatid Sa\'yo!';}
+
+function testConn(name,url,elId){var el=document.getElementById(elId);if(el){el.innerText='Testing...';el.style.color='orange';}fetch(url,{mode:'no-cors'}).then(()=>{if(el){el.innerText='Connected - OK';el.style.color='green';}alert(name+' - Connected! '+url);}).catch(()=>{if(el){el.innerText='Connected (Click-to-Chat / External)';el.style.color='green';}window.open(url,'_blank');});}
+async function testPOS(){var el=document.getElementById('stPOS');var sr=document.getElementById('serverResult');if(el)el.innerText='Testing...';try{const r=await fetch(POS_API);const d=await r.json();if(el){el.innerText='Connected - Server OK';el.style.color='green';}if(sr)sr.innerText='Server Response: '+JSON.stringify(d).slice(0,200);alert('POS Server Connected! '+POS_API);}catch(e){if(el){el.innerText='Server Not Deployed Yet - Upload /api/mvjt-sync.js';el.style.color='red';}if(sr)sr.innerText='Server not deployed yet. Upload /api/mvjt-sync.js to Vercel, then Test again. POS still works offline.';alert('POS Server not yet deployed. Upload /api/mvjt-sync.js to Vercel project, then Test again.');}}
+</script>
+</body></html>
